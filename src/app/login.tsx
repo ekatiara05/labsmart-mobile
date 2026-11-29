@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { isAxiosError } from 'axios';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
   ActivityIndicator,
@@ -134,27 +134,11 @@ export default function LoginScreen() {
         resizeMode="cover"
       />
       <View style={styles.overlay} />
-            <Pressable
+
+      <Pressable
         accessibilityRole="button"
         onPress={() => router.replace('/')}
         style={styles.backButton}>
-            overlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(15, 25, 25, 0.45)',
-  },
-  backButton: {
-    position: 'absolute',
-    top: 24,
-    left: 24,
-    zIndex: 10,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.35)',
-    backgroundColor: 'rgba(0,0,0,0.25)',
-  },
-    backButtonText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
         <Text style={styles.backButtonText}>← Kembali ke beranda</Text>
       </Pressable>
 
@@ -305,7 +289,10 @@ const styles = StyleSheet.create({
   flexShrink: { flexShrink: 1 },
   loader: { flex: 1 },
   overlay: {
-      backButton: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: 'rgba(15, 25, 25, 0.45)',
+  },
+  backButton: {
     position: 'absolute',
     top: 24,
     left: 24,
@@ -318,14 +305,12 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.25)',
   },
   backButtonText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
-  ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(15, 25, 25, 0.45)',
-  },
   scroll: {
     flexGrow: 1,
     justifyContent: 'center',
     gap: 28,
     padding: 24,
+    paddingTop: 80,
   },
   scrollWide: {
     flexDirection: 'row',
