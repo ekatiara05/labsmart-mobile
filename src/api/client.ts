@@ -1,6 +1,8 @@
-import axios from 'axios';
+import { create } from 'axios';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
+
+import { API_URL } from '@/config';
 
 export const TOKEN_KEY = 'labsmart_auth_token';
 
@@ -19,7 +21,7 @@ export function setUnauthorizedHandler(handler: (() => void) | null) {
   onUnauthorized = handler;
 }
 
-export const api = axios.create({
+export const api = create({
   baseURL: API_URL,
   headers: {
     Accept: 'application/json',

@@ -1,5 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
-import axios from 'axios';
+import { isAxiosError } from 'axios';
 import {
   createContext,
   PropsWithChildren,
@@ -58,7 +58,7 @@ async function removeToken() {
 }
 
 function getErrorMessage(error: unknown) {
-  if (axios.isAxiosError(error) && error.response?.status === 401) {
+  if (isAxiosError(error) && error.response?.status === 401) {
     return null;
   }
   return 'Sesi tidak dapat dipulihkan. Periksa koneksi, lalu masuk kembali.';
@@ -98,6 +98,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
           setUser(restoredUser);
         }
       } catch (error) {
+        setAuthToken(null);
         if (active) {
           setRestoreError(getErrorMessage(error));
         }
@@ -117,6 +118,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const login = useCallback(async (username: string, password: string) => {
     const response = await api.post<AuthResponse>('/login', { username, password });
     const { token: newToken, user: loggedInUser } = response.data;
+
+    if (!['guru', 'orang_tua', 'admin'].includes(loggedInUser.role)) {
+      throw new Error('Peran akun tidak dikenal. Hubungi administrator.');
+    }
 
     await saveToken(newToken);
     setAuthToken(newToken);
